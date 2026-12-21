@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartado 3 · Benchmark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1>Apartado 3. Benchmark</h1>
+    <p class="subtitulo">Cinco preguntas, tres veces cada una, con temperatura 0. Media de las tres ejecuciones.</p>
+
+    <h2>Tabla de medias</h2>
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th class="num">Qwen 0.6: 1.er token</th>
+            <th class="num">Qwen 0.6: tok/s</th>
+            <th class="num">Qwen 1.7: 1.er token</th>
+            <th class="num">Qwen 1.7: tok/s</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Fotosíntesis</td><td class="num">0,043 s</td><td class="num">254,5</td><td class="num">0,023 s</td><td class="num">148,8</td></tr>
+          <tr><td>2. Cinco consejos</td><td class="num">0,020 s</td><td class="num">299,8</td><td class="num">0,067 s</td><td class="num">156,7</td></tr>
+          <tr><td>3. Traducción</td><td class="num">0,037 s</td><td class="num">209,1</td><td class="num">0,063 s</td><td class="num">146,1</td></tr>
+          <tr><td>4. Tren</td><td class="num">0,013 s</td><td class="num">276,6</td><td class="num">0,077 s</td><td class="num">152,3</td></tr>
+          <tr><td>5. Poema</td><td class="num">0,013 s</td><td class="num">221,0</td><td class="num">0,080 s</td><td class="num">147,2</td></tr>
+          <tr class="media"><td>Media</td><td class="num">0,025 s</td><td class="num">252,2</td><td class="num">0,062 s</td><td class="num">150,2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Gráfica</h2>
+    <div class="bloque capturas">
+      <img src="img/3-grafica.png" alt="Gráficas de velocidad de generación y tiempo hasta el primer token de Qwen 0.6 y Qwen 1.7">
+    </div>
+
+    <h2>Qué observamos</h2>
+    <div class="bloque">
+      <ul class="lista">
+        <li>El Qwen3 0.6B genera de media 252,2 tok/s y el 1.7B 150,2 tok/s. El pequeño es un 68 % más rápido, algo lógico porque tiene casi tres veces menos parámetros y cada token cuesta menos de calcular.</li>
+        <li>El 0.6B también empieza a responder antes: 0,025 s de media frente a 0,062 s. La única excepción es la primera pregunta (fotosíntesis), en la que tardó más que el 1.7B. Creemos que se debe a que fue la primera pregunta después de cargar el modelo.</li>
+        <li>La velocidad del 1.7B es muy estable (entre 146 y 157 tok/s). La del 0.6B varía más según la pregunta (entre 209 y 300 tok/s).</li>
+        <li>Aun así, los dos son muy rápidos en nuestro equipo. La diferencia no se nota al usarlos.</li>
+      </ul>
+    </div>
+
+    <div class="navegacion">
+      <a href="ejercicio2.html">← Apartado 2</a>
+      <a href="ejercicio4.html">Apartado 4 →</a>
+    </div>
+  </div>
+</body>
+</html>

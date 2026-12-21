@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartado 2 · Carga y memoria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1>Apartado 2. Carga y memoria</h1>
+    <p class="subtitulo">Memoria estimada por LM Studio con 4 096 y 32 768 tokens de contexto</p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th class="num">4 096 tokens</th>
+            <th class="num">32 768 tokens</th>
+            <th class="num">Aumento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Qwen3 0.6B</strong></td>
+            <td class="num">919,75 MB</td>
+            <td class="num">1,66 GB</td>
+            <td class="num">+0,74 GB (×1,8)</td>
+          </tr>
+          <tr>
+            <td><strong>Qwen3 1.7B</strong></td>
+            <td class="num">2,34 GB</td>
+            <td class="num">3,85 GB</td>
+            <td class="num">+1,51 GB (×1,6)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>¿Por qué cambia la memoria con el contexto?</h2>
+    <div class="bloque">
+      <p>La memoria que ocupa un modelo tiene dos partes. La primera son los pesos del modelo, que ocupan siempre lo mismo. La segunda es la caché KV, donde el modelo guarda la información de los tokens de la conversación para no tener que volver a calcularla. LM Studio reserva esa caché al cargar el modelo, con espacio para todo el contexto que elegimos.</p>
+      <p>Por eso, al pasar de 4 096 a 32 768 tokens la memoria sube en los dos modelos: el 0.6B pasa de 0,92 GB a 1,66 GB y el 1.7B de 2,34 GB a 3,85 GB. No se multiplica por 8 porque los pesos no cambian, solo crece la parte del contexto. En el 1.7B el aumento es mayor porque es un modelo más grande y también necesita más memoria para el contexto.</p>
+    </div>
+
+    <div class="bloque capturas">
+      <h3>Capturas</h3>
+      <figure>
+        <figcaption>Qwen3 0.6B · 4 096 tokens → 919,75 MB</figcaption>
+        <img src="img/2-qwen06-4096.png" alt="Carga de Qwen3 0.6B con 4096 tokens de contexto">
+      </figure>
+      <figure>
+        <figcaption>Qwen3 0.6B · 32 768 tokens → 1,66 GB</figcaption>
+        <img src="img/2-qwen06-32768.png" alt="Carga de Qwen3 0.6B con 32768 tokens de contexto">
+      </figure>
+      <figure>
+        <figcaption>Qwen3 1.7B · 4 096 tokens → 2,34 GB</figcaption>
+        <img src="img/2-qwen17-4096.png" alt="Carga de Qwen3 1.7B con 4096 tokens de contexto">
+      </figure>
+      <figure>
+        <figcaption>Qwen3 1.7B · 32 768 tokens → 3,85 GB</figcaption>
+        <img src="img/2-qwen17-32768.png" alt="Carga de Qwen3 1.7B con 32768 tokens de contexto">
+      </figure>
+    </div>
+
+    <div class="navegacion">
+      <a href="ejercicio1.html">← Apartado 1</a>
+      <a href="ejercicio3.html">Apartado 3 →</a>
+    </div>
+  </div>
+</body>
+</html>

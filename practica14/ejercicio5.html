@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartado 5 · Documento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1>Apartado 5. Documento</h1>
+    <p class="subtitulo">Qwen3 0.6B con el archivo "Reglamento de uso del planetario" adjunto al chat</p>
+
+    <div class="bloque">
+      <p>Guardamos el reglamento del planetario en un archivo de texto y lo adjuntamos al chat. Hacemos las tres preguntas de nuestro grupo más una adicional y comprobamos cada respuesta en el reglamento.</p>
+    </div>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th>Respuesta del modelo</th>
+            <th>Comprobación en el reglamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>¿Cuánto paga un grupo de 25 alumnos con 2 profesores?</td>
+            <td>2,75 € por alumno y 1 docente gratis por cada 12 alumnos. 25 × 2,75 = 68,75 €, más 2 € por los profesores. Total: 70,75 €.</td>
+            <td><span class="no">Incorrecta.</span> El artículo 3 dice: "Grupos escolares a partir de 15 alumnos: 2,75 € por alumno, con un docente gratis por cada 12 alumnos". Con 25 alumnos entran 2 docentes gratis, así que los 2 profesores no pagan. El total correcto es 25 × 2,75 = 68,75 €. El modelo copia bien la tarifa, pero cobra 2 € a los profesores, una cantidad que no aparece en ninguna parte del reglamento.</td>
+          </tr>
+          <tr>
+            <td>¿Qué filtro tiene el telescopio solar?</td>
+            <td>El telescopio solar, que se instala los sábados de 12:00 a 14:00 h, tiene un filtro H-alfa.</td>
+            <td><span class="si">Correcta.</span> El artículo 6 dice que los sábados de 12.00 a 14.00 h, si el cielo está despejado, se instala en la terraza un telescopio solar con filtro H-alfa. El modelo acierta el filtro y el horario.</td>
+          </tr>
+          <tr>
+            <td>¿Cómo se reserva una visita de grupo?</td>
+            <td>Con al menos 9 días de antelación, en el teléfono 912 555 041 o en el correo reservas@planetario-valdemora.example. Añade que si se llega "más de 10 minutos antes" se pierde la entrada.</td>
+            <td><span class="parcial">Correcta, con un fallo.</span> El artículo 4 coincide: 9 días de antelación, el teléfono 912 555 041 y el correo reservas@planetario-valdemora.example. Pero el reglamento dice que se pierde la sesión si el grupo llega más de 10 minutos tarde, y el modelo escribe "antes". Además, esto no se había preguntado.</td>
+          </tr>
+          <tr>
+            <td>¿Dónde se guardan los objetos perdidos?</td>
+            <td>En la taquilla durante 30 días. Pasado ese plazo, se entregan al Ayuntamiento.</td>
+            <td><span class="si">Correcta.</span> Coincide palabra por palabra con el artículo 8.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloque">
+      <h3>Conclusión</h3>
+      <p>Cuando la respuesta se puede copiar tal cual del documento (el filtro, el teléfono, los objetos perdidos), el modelo acierta. Cuando tiene que razonar o hacer una cuenta, como en el precio del grupo, se equivoca aunque tenga el dato delante. También cambia palabras pequeñas que cambian el significado ("antes" en lugar de "tarde").</p>
+    </div>
+
+    <div class="bloque capturas">
+      <h3>Capturas</h3>
+      <img src="img/5-pregunta1.png" alt="Pregunta sobre el precio de un grupo de 25 alumnos">
+      <img src="img/5-pregunta2-3.png" alt="Preguntas sobre el filtro del telescopio solar y la reserva de grupos">
+      <img src="img/5-pregunta4.png" alt="Pregunta sobre los objetos perdidos">
+    </div>
+
+    <div class="navegacion">
+      <a href="ejercicio4.html">← Apartado 4</a>
+      <a href="ejercicio6.html">Apartado 6 →</a>
+    </div>
+  </div>
+</body>
+</html>

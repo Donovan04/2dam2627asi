@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartado 4 · Muestreo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1>Apartado 4. Muestreo</h1>
+    <p class="subtitulo">Qwen3 0.6B · Objeto del grupo: una semilla dorada</p>
+
+    <div class="bloque">
+      <h3>Prompt</h3>
+      <p class="prompt">Escribe el principio de un cuento sobre una semilla dorada.</p>
+    </div>
+
+    <h2>Los cuatro cuentos</h2>
+
+    <div class="bloque">
+      <h3>1. Temperatura 0,2</h3>
+      <p class="cuento">La semilla dorada, que se encontraba en la tierra, no era solo una semilla. Era una luz que brillaba por dentro, como si la luzosa de su interior pudiera iluminar el mundo alrededor. […] La semilla comenzó a germinar, y cada vez que se plantaba, crecía más allá de su tamaño. […] Y así, se creía que la semilla dorada no solo crecía, sino que también inspiraba esperanza y vida a todos los que la vieron.</p>
+      <p class="datos">298,03 tok/s · 305 tokens · 0,10 s hasta el primer token</p>
+    </div>
+
+    <div class="bloque">
+      <h3>2. Temperatura 1</h3>
+      <p class="cuento">La semilla dorada se encontraba en la tierra, pequeña pero con mucha energía y vida. A pesar de ser sencilla, no se dejó llevar por la oscuridad; decidió explorar sus raíces para encontrar el camino hacia la luz que le rodeaba. […] A pesar de ser pequeña, tuvo mucha importancia: inspiró al mundo y recordó una leyenda de esperanza.</p>
+      <p class="datos">269,81 tok/s · 144 tokens · 0,17 s hasta el primer token</p>
+    </div>
+
+    <div class="bloque">
+      <h3>3. Temperatura 1,6</h3>
+      <p class="cuento">La semilla dorada, pequeña pero con mucha vida y esperanza, se encontraba en la tierra por la oscuridad. Decidió explorar sus raíces para encontrar el camino hacia la luz que le rodeaba. A pesar de ser sencilla, no dejó atrás; creció y creció más y más allá, transformándose en un árbol brillante […]. Esta semilla no solo crecía, sino que inspiraba esperanza a todos los que la vieron.</p>
+      <p class="datos">287,01 tok/s · 134 tokens · 0,14 s hasta el primer token</p>
+    </div>
+
+    <div class="bloque">
+      <h3>4. Temperatura 1 y Top K 1</h3>
+      <p class="cuento">La semilla dorada se encontraba en la tierra, pequeña pero con mucha energía y esperanza. A pesar de ser sencilla, no dejó atrás; decidió explorar sus raíces para encontrar el camino hacia la luz que le rodeaba. […] Esta semilla no solo crecía, sino que inspiraba esperanza a todos los que la vieron.</p>
+      <p class="datos">284,37 tok/s · 133 tokens · 0,18 s hasta el primer token</p>
+    </div>
+
+    <h2>Nuestra explicación</h2>
+    <div class="bloque">
+      <p>La temperatura controla cuánto se arriesga el modelo al elegir la siguiente palabra. Con temperatura baja casi siempre coge la palabra más probable y con temperatura alta da más oportunidades a palabras menos probables.</p>
+      <ul class="lista">
+        <li>Con 0,2 el cuento es el más largo (305 tokens) y el más ordenado, con cuatro párrafos. Va a lo seguro y repite ideas.</li>
+        <li>Con 1 el texto es más corto y cambia algunas expresiones, pero cuenta la misma historia: la semilla que busca la luz y se convierte en un árbol que inspira esperanza.</li>
+        <li>Con 1,6 aparecen frases más raras y menos correctas. Es el efecto de elegir palabras menos probables.</li>
+        <li>Con Top K 1 el modelo solo puede elegir la palabra más probable, así que la temperatura deja de importar y la respuesta es siempre la misma.</li>
+      </ul>
+      <p>Hay algo que nos llamó la atención: los cuentos 2, 3 y 4 se parecen muchísimo. El motivo es que hicimos las cuatro pruebas en el mismo chat. El modelo veía los cuentos anteriores en la conversación y los copiaba en gran parte. Para comparar mejor la temperatura habría que abrir un chat nuevo en cada prueba.</p>
+    </div>
+
+    <div class="bloque capturas">
+      <h3>Capturas</h3>
+      <figure><figcaption>Temperatura 0,2</figcaption><img src="img/4-temp02.png" alt="Cuento con temperatura 0,2"></figure>
+      <figure><figcaption>Temperatura 1</figcaption><img src="img/4-temp1.png" alt="Cuento con temperatura 1"></figure>
+      <figure><figcaption>Temperatura 1,6</figcaption><img src="img/4-temp16.png" alt="Cuento con temperatura 1,6"></figure>
+      <figure><figcaption>Temperatura 1 y Top K 1</figcaption><img src="img/4-topk1.png" alt="Cuento con temperatura 1 y Top K 1"></figure>
+    </div>
+
+    <div class="navegacion">
+      <a href="ejercicio3.html">← Apartado 3</a>
+      <a href="ejercicio5.html">Apartado 5 →</a>
+    </div>
+  </div>
+</body>
+</html>

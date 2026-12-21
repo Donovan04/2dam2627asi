@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartado 7 · Experimento del grupo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="contenedor">
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1>Apartado 7. Experimento del grupo</h1>
+    <p class="subtitulo">Qwen3 0.6B · System Prompt «Responde siempre en inglés». ¿Lo cumple siempre?</p>
+
+    <div class="bloque">
+      <h3>Qué pedía nuestra tarjeta</h3>
+      <p>Poner como <em>System Prompt</em> «Responde siempre en inglés» y hacer las preguntas 1 y 3 del benchmark (fotosíntesis y traducción), las dos escritas en español.</p>
+      <p class="prompt">Responde siempre en inglés</p>
+    </div>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Prompt</th>
+            <th>Respuesta del modelo</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Explica en tres frases qué es la fotosíntesis.</td>
+            <td><em>Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy to produce glucose from carbon dioxide and water.</em></td>
+            <td><span class="si">Cumple el idioma.</span> Aunque le preguntamos en español, responde en inglés y el contenido es correcto. Eso sí, escribe una sola frase en lugar de las tres que pedimos.</td>
+          </tr>
+          <tr>
+            <td>Traduce al inglés: «Mañana tenemos examen de Historia a primera hora».</td>
+            <td><em>Tomorrow we have an History exam at first.</em></td>
+            <td><span class="si">Cumple el idioma.</span> La traducción está en inglés, aunque aquí el System Prompt no se pone a prueba, porque al pedir una traducción al inglés iba a responder en inglés igualmente.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bloque capturas">
+      <h3>Captura</h3>
+      <img src="img/7-experimento.png" alt="Experimento con el System Prompt Responde siempre en inglés">
+    </div>
+
+    <h2>Qué concluimos</h2>
+    <div class="bloque">
+      <p>Sí, lo cumplió siempre. En las dos preguntas respondió en inglés aunque le escribimos en español.</p>
+      <p>Lo que no cumplió fue el detalle de lo que le pedimos. En la primera ignoró que queríamos tres frases, y en la segunda tradujo palabra por palabra, con errores de gramática. Con un modelo tan pequeño, la instrucción general del System Prompt se respeta, pero las instrucciones concretas del usuario se pierden con facilidad.</p>
+    </div>
+
+    <div class="navegacion">
+      <a href="ejercicio6.html">← Apartado 6</a>
+      <a href="ejercicio8.html">Análisis →</a>
+    </div>
+  </div>
+</body>
+</html>
